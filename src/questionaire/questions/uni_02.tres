@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://cv338p0sj0318"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://src/resources/questionaire/test_question.gd" id="1_ytvaa"]
+
+[resource]
+script = ExtResource("1_ytvaa")
+question = "What motivates you most when building something?"
+fantasy_answer = "Creativity and intuition"
+standard_answer = "Reliability and practicality"
+scifi_answer = "Efficiency and innovation "
+metadata/_custom_type_script = "uid://31a3vgcu612p"

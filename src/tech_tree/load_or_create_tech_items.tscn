@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://nk7yqw4axiqx"]
+
+[ext_resource type="Script" uid="uid://bctjic4xeeepg" path="res://src/tech_tree/load_or_create_tech_items.gd" id="1_0ucof"]
+[ext_resource type="Script" uid="uid://7joch58a6cia" path="res://src/ui/examine_button.gd" id="1_uqek8"]
+
+[sub_resource type="FoldableGroup" id="FoldableGroup_uqek8"]
+
+[sub_resource type="FoldableGroup" id="FoldableGroup_0ucof"]
+
+[node name="LoadOrCreateTechItems" type="PopupPanel" unique_id=2026638059]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(360, 720)
+visible = true
+always_on_top = true
+min_size = Vector2i(320, 640)
+script = ExtResource("1_0ucof")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=697884915]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=324488236]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="LoadLabel" type="Label" parent="MarginContainer/VBox" unique_id=1098267846]
+layout_mode = 2
+text = "Load Tech Item"
+horizontal_alignment = 1
+
+[node name="LoadItem" type="HBoxContainer" parent="MarginContainer/VBox" unique_id=1633734329]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="PathEdit" type="LineEdit" parent="MarginContainer/VBox/LoadItem" unique_id=887697775]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "P//:ath/to/upgradable/item"
+
+[node name="ExamineButton" type="Button" parent="MarginContainer/VBox/LoadItem" unique_id=2010458738 node_paths=PackedStringArray("file_system")]
+layout_mode = 2
+text = "Examine"
+script = ExtResource("1_uqek8")
+root = "src/upgrades"
+file_system = NodePath("../../../../LoadTechItemDialog")
+
+[node name="OrLabel" type="Label" parent="MarginContainer/VBox" unique_id=1761704934]
+layout_mode = 2
+text = "or"
+horizontal_alignment = 1
+
+[node name="CreateLabel" type="Label" parent="MarginContainer/VBox" unique_id=268863055]
+layout_mode = 2
+text = "Create Tech Item"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="MarginContainer/VBox" unique_id=1447064270]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBox/Scroll" unique_id=422810448]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="NameField" type="LineEdit" parent="MarginContainer/VBox/Scroll/VBox" unique_id=367206071]
+layout_mode = 2
+placeholder_text = "Upgradable Item's Name"
+
+[node name="DescriptionField" type="TextEdit" parent="MarginContainer/VBox/Scroll/VBox" unique_id=330552796]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+placeholder_text = "Upgradable Item's description"
+
+[node name="Type" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox" unique_id=1934743270]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Type" unique_id=1066504359]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Type"
+vertical_alignment = 1
+
+[node name="Options" type="OptionButton" parent="MarginContainer/VBox/Scroll/VBox/Type" unique_id=190164156]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 5
+popup/item_0/text = "root"
+popup/item_0/id = 0
+popup/item_1/text = "buildings"
+popup/item_1/id = 1
+popup/item_2/text = "investigation"
+popup/item_2/id = 2
+popup/item_3/text = "military"
+popup/item_3/id = 3
+popup/item_4/text = "exploration"
+popup/item_4/id = 4
+
+[node name="Genre" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox" unique_id=1753217725]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Genre" unique_id=460639838]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Genre"
+vertical_alignment = 1
+
+[node name="Options" type="OptionButton" parent="MarginContainer/VBox/Scroll/VBox/Genre" unique_id=435683012]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 2
+item_count = 4
+popup/item_0/text = "root"
+popup/item_0/id = 0
+popup/item_1/text = "fantasy"
+popup/item_1/id = 1
+popup/item_2/text = "standard"
+popup/item_2/id = 2
+popup/item_3/text = "sci-fi"
+popup/item_3/id = 3
+
+[node name="Texture" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox" unique_id=1026094255]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Texture" unique_id=1303190194]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Texture"
+vertical_alignment = 1
+
+[node name="Path" type="LineEdit" parent="MarginContainer/VBox/Scroll/VBox/Texture" unique_id=1477540150]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "P//:ath/to/texture"
+
+[node name="LoadTextureButton" type="Button" parent="MarginContainer/VBox/Scroll/VBox/Texture" unique_id=1467351719 node_paths=PackedStringArray("file_system")]
+custom_minimum_size = Vector2(31, 0)
+layout_mode = 2
+text = "..."
+script = ExtResource("1_uqek8")
+file_system = NodePath("../../../../../../LoadTechItemDialog")
+
+[node name="Level&Time" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox" unique_id=1961686788]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Level" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Level&Time" unique_id=985590132]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Level&Time/Level" unique_id=325656417]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Level"
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Level&Time/Level" unique_id=7881004]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10000.0
+alignment = 1
+
+[node name="Time" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Level&Time" unique_id=90484730]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Level&Time/Time" unique_id=1580615615]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Time"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Level&Time/Time" unique_id=1106685690]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Cost" type="FoldableContainer" parent="MarginContainer/VBox/Scroll/VBox" unique_id=265391622]
+layout_mode = 2
+title = "Cost"
+foldable_group = SubResource("FoldableGroup_uqek8")
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Cost" unique_id=809125372]
+layout_mode = 2
+
+[node name="Ore" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox" unique_id=1645661161]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Ore" unique_id=1256918496]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Ore"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Ore" unique_id=1710072708]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Crystal" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox" unique_id=1932990389]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Crystal" unique_id=825823985]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Crystal"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Crystal" unique_id=97058570]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Essence" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox" unique_id=263485672]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Essence" unique_id=1891526608]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Essence"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Essence" unique_id=395176513]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Energy" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox" unique_id=973417521]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Energy" unique_id=1206245883]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Energy"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Energy" unique_id=873771349]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Obscurion" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox" unique_id=1968433730]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Obscurion" unique_id=395872065]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Obscurion"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Cost/VBox/Obscurion" unique_id=384249047]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Production" type="FoldableContainer" parent="MarginContainer/VBox/Scroll/VBox" unique_id=525669782]
+layout_mode = 2
+title = "Production"
+foldable_group = SubResource("FoldableGroup_0ucof")
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Production" unique_id=1788407567]
+layout_mode = 2
+
+[node name="Ore" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox" unique_id=757009382]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Ore" unique_id=147335678]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Ore"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Ore" unique_id=863104939]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -100000.0
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Crystal" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox" unique_id=943721433]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Crystal" unique_id=1361782098]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Crystal"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Crystal" unique_id=1457184468]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -100000.0
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Essence" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox" unique_id=551987271]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Essence" unique_id=638905402]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Essence"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Essence" unique_id=808477956]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -100000.0
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Energy" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox" unique_id=1911704576]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Energy" unique_id=1910203380]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Energy"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Energy" unique_id=527104566]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -100000.0
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="Obscurion" type="HBoxContainer" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox" unique_id=1316440960]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Obscurion" unique_id=1970743925]
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = " Obscurion"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBox/Scroll/VBox/Production/VBox/Obscurion" unique_id=735536829]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -100000.0
+max_value = 100000.0
+alignment = 2
+custom_arrow_step = 100.0
+
+[node name="DoneButton" type="Button" parent="MarginContainer/VBox" unique_id=400768451]
+layout_mode = 2
+text = "Done"
+
+[node name="LoadTechItemDialog" type="FileDialog" parent="." unique_id=1142110160]
+oversampling_override = 1.0
+title = "Select an Upgradable Item"
+initial_position = 1
+always_on_top = true
+file_mode = 0
+display_mode = 1
+hidden_files_toggle_enabled = false
+folder_creation_enabled = false
+favorites_enabled = false
+recent_list_enabled = false
+
+[connection signal="pressed" from="MarginContainer/VBox/LoadItem/ExamineButton" to="MarginContainer/VBox/LoadItem/ExamineButton" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/VBox/Scroll/VBox/Texture/LoadTextureButton" to="MarginContainer/VBox/Scroll/VBox/Texture/LoadTextureButton" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/VBox/DoneButton" to="." method="_on_done_button_pressed"]
+[connection signal="confirmed" from="LoadTechItemDialog" to="." method="_on_load_tech_item_dialog_confirmed"]
+[connection signal="file_selected" from="LoadTechItemDialog" to="." method="_on_load_tech_item_dialog_file_selected"]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxbcope53jhop"]
+
+[ext_resource type="PackedScene" uid="uid://jn6lxnp1g8le" path="res://src/tech_tree/tech_node.tscn" id="1_nwgpd"]
+[ext_resource type="Script" uid="uid://cc3d0f2cw7x52" path="res://src/tech_tree/tech_tree_editor.gd" id="1_uwgdq"]
+
+[node name="TechTree" type="GraphEdit" unique_id=367219651]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+grid_pattern = 1
+script = ExtResource("1_uwgdq")
+
+[node name="TechNode" parent="." unique_id=997520775 instance=ExtResource("1_nwgpd")]
+layout_mode = 0
+offset_left = -119.0
+offset_top = -66.0
+offset_right = 81.00098
+offset_bottom = 84.0
+position_offset = Vector2(-119, -66)
+
+[connection signal="connection_drag_ended" from="." to="." method="_on_connection_drag_ended"]
+[connection signal="connection_from_empty" from="." to="." method="_on_connection_from_empty"]
+[connection signal="connection_request" from="." to="." method="_on_connection_request"]
+[connection signal="connection_to_empty" from="." to="." method="_on_connection_to_empty"]
+
+[editable path="TechNode"]

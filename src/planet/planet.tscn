@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://w5a3wkm5hu1b"]
+
+[ext_resource type="Script" uid="uid://cacrxatvcichx" path="res://src/planet/pivot.gd" id="1_8c1pm"]
+[ext_resource type="Texture2D" uid="uid://bd3l1trlufihr" path="res://src/assets/textures/night_sky.jpg" id="1_oahgr"]
+[ext_resource type="Script" uid="uid://bbuih2ifg2yik" path="res://src/planet/planet.gd" id="2_tq3wj"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_moj2o"]
+night_sky = ExtResource("1_oahgr")
+
+[sub_resource type="Sky" id="Sky_oahgr"]
+sky_material = SubResource("PhysicalSkyMaterial_moj2o")
+
+[sub_resource type="Environment" id="Environment_moj2o"]
+background_mode = 2
+sky = SubResource("Sky_oahgr")
+sky_rotation = Vector3(3.1415927, 0, 0)
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_energy = 0.08
+fog_density = 1.0
+fog_aerial_perspective = 0.7
+fog_sky_affect = 0.7
+fog_depth_begin = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.15
+adjustment_saturation = 1.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_oahgr"]
+radius = 2.0
+height = 4.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_oahgr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4blr1"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ij8f6"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfh4e"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_moj2o"]
+radius = 2.0
+height = 3.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5wund"]
+transparency = 4
+albedo_color = Color(0, 0.49411765, 1, 1)
+roughness = 0.25
+clearcoat_enabled = true
+subsurf_scatter_enabled = true
+subsurf_scatter_strength = 0.27
+subsurf_scatter_transmittance_color = Color(0, 1, 1, 1)
+subsurf_scatter_transmittance_depth = 8.0
+subsurf_scatter_transmittance_boost = 1.0
+
+[node name="PlanetScene" type="Node3D" unique_id=1166682171]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2117889713]
+environment = SubResource("Environment_moj2o")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=525951574]
+transform = Transform3D(0.047367245, -0.3772372, 0.92490476, 0.75000006, 0.62499994, 0.2165063, -0.6597395, 0.68342316, 0.3125324, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1387650255]
+script = ExtResource("1_8c1pm")
+
+[node name="Camera" type="Camera3D" parent="Pivot" unique_id=1549295533]
+transform = Transform3D(1, 0, 0, 0, 0.86602545, 0.5, 0, -0.5, 0.86602545, 0, 2.5, 4)
+current = true
+
+[node name="Planet" type="MeshInstance3D" parent="." unique_id=270237620]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08630754, 0.9864998, -0.1391731, 0.012129734, 0.13864352, 0.99026805, 0, 0, 0)
+mesh = SubResource("SphereMesh_oahgr")
+script = ExtResource("2_tq3wj")
+noise = SubResource("FastNoiseLite_oahgr")
+
+[node name="YVector" type="CSGBox3D" parent="Planet" unique_id=1668490911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_4blr1")
+
+[node name="XVector" type="CSGBox3D" parent="Planet" unique_id=1719343816]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.1, 0, 0)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_ij8f6")
+
+[node name="ZVector" type="CSGBox3D" parent="Planet" unique_id=266159211]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 2.1)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_dfh4e")
+
+[node name="SeaLevel" type="MeshInstance3D" parent="Planet" unique_id=1566526091]
+mesh = SubResource("SphereMesh_moj2o")
+surface_material_override/0 = SubResource("StandardMaterial3D_5wund")

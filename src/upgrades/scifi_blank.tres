@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UpgradableItem" format=3 uid="uid://cob3rnc6cob8l"]
+
+[ext_resource type="Script" uid="uid://vjwxy708rnjf" path="res://src/resources/upgradable_items/upgradable.gd" id="1_sv4fs"]
+[ext_resource type="Script" uid="uid://yc6q7jga1eq7" path="res://src/resources/materials/resources.gd" id="2_6s4qw"]
+[ext_resource type="Texture2D" uid="uid://ytkvgl61a3lj" path="res://icon.svg" id="3_7ikhx"]
+
+[sub_resource type="Resource" id="Resource_ruhfm"]
+script = ExtResource("2_6s4qw")
+metadata/_custom_type_script = "uid://yc6q7jga1eq7"
+
+[sub_resource type="Resource" id="Resource_2u3pa"]
+script = ExtResource("2_6s4qw")
+metadata/_custom_type_script = "uid://yc6q7jga1eq7"
+
+[resource]
+script = ExtResource("1_sv4fs")
+upgrade_name = &"Sci-Fi Blank"
+upgrade_description = "Sci-Fi Blank"
+upgrade_type = "root"
+upgrade_genre = "sci-fi"
+upgrade_cost = SubResource("Resource_ruhfm")
+upgrade_production = SubResource("Resource_2u3pa")
+metadata/_custom_type_script = "uid://vjwxy708rnjf"

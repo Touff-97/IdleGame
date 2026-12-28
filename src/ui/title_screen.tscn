@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dciwvogbgx65t"]
+
+[ext_resource type="Script" uid="uid://b7ksul857l0we" path="res://src/ui/title_screen.gd" id="1_lficp"]
+
+[node name="TitleScreen" type="Control" unique_id=771626892]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lficp")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=949852170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1880836904]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=595530423]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "IDLE GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CallToAction" type="Label" parent="Margin/VBox" unique_id=1430936406]
+layout_mode = 2
+text = "Press START to play"
+horizontal_alignment = 1
+vertical_alignment = 1

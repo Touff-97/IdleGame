@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://by3m7xeppnqyg"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://src/resources/questionaire/test_question.gd" id="1_g3t7k"]
+
+[resource]
+script = ExtResource("1_g3t7k")
+question = "What tool do you trust most?"
+fantasy_answer = "A well‑crafted blade"
+standard_answer = "A reliable machine"
+scifi_answer = "A self‑repairing device"
+alignment = 1
+metadata/_custom_type_script = "uid://31a3vgcu612p"

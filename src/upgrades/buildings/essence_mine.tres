@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UpgradableItem" format=3 uid="uid://bbn0lber31xod"]
+
+[ext_resource type="Script" uid="uid://vjwxy708rnjf" path="res://src/resources/upgradable_items/upgradable.gd" id="1_jk8k8"]
+[ext_resource type="Script" uid="uid://yc6q7jga1eq7" path="res://src/resources/materials/resources.gd" id="2_jqwrj"]
+
+[sub_resource type="Resource" id="Resource_vbm0d"]
+script = ExtResource("2_jqwrj")
+ore = 600
+crystal = 300
+metadata/_custom_type_script = "uid://yc6q7jga1eq7"
+
+[sub_resource type="Resource" id="Resource_ms22s"]
+script = ExtResource("2_jqwrj")
+essence = 15
+energy = -8
+metadata/_custom_type_script = "uid://yc6q7jga1eq7"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r28v5"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[resource]
+script = ExtResource("1_jk8k8")
+upgrade_name = &"Essence Mine"
+upgrade_description = "Essence Mine"
+upgrade_genre = "Fantasy"
+upgrade_texture = SubResource("CompressedTexture2D_r28v5")
+upgrade_cost = SubResource("Resource_vbm0d")
+upgrade_production = SubResource("Resource_ms22s")
+metadata/_custom_type_script = "uid://vjwxy708rnjf"

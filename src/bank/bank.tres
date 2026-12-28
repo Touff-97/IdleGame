@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Resources" format=3 uid="uid://yxs431ymuyba"]
+
+[ext_resource type="Script" uid="uid://yc6q7jga1eq7" path="res://src/resources/materials/resources.gd" id="1_yfcsb"]
+
+[resource]
+script = ExtResource("1_yfcsb")
+ore = 800
+crystal = 400
+obscurion = 1000
+metadata/_custom_type_script = "uid://yc6q7jga1eq7"
