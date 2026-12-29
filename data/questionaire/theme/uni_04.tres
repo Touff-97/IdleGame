@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://wd1jv4fkuvd5"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="1_lm4fv"]
+
+[resource]
+script = ExtResource("1_lm4fv")
+question = "Which environment feels most like home?"
+fantasy_answer = "Ancient forests or mystical mountains"
+standard_answer = "Bustling towns or industrial hubs"
+scifi_answer = "Space stations or futuristic cities"
+metadata/_custom_type_script = "uid://31a3vgcu612p"

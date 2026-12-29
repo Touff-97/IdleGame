@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3 uid="uid://bsjdhfhlbxx1n"]
+
+[ext_resource type="Script" uid="uid://t7bap1gp2m06" path="res://core/definitions/building_def.gd" id="1_vwanc"]
+
+[resource]
+script = ExtResource("1_vwanc")
+id = &"ore_mine"
+base_cost = Dictionary[StringName, float]({
+&"ore": 10.0
+})
+cost_growth = 1.15
+production = Dictionary[StringName, float]({
+&"ore": 1.0
+})
+power_demand = 2.0
+metadata/_custom_type_script = "uid://t7bap1gp2m06"

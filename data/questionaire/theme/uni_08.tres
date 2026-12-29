@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://cm7x1noinlfdk"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="1_c7nvq"]
+
+[resource]
+script = ExtResource("1_c7nvq")
+question = "What do you value most in your society?"
+fantasy_answer = "Harmony and tradition"
+standard_answer = "Stability and progress"
+scifi_answer = "Discovery and transcendence"
+metadata/_custom_type_script = "uid://31a3vgcu612p"

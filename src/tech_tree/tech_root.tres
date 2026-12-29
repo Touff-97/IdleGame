@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TechNode" format=3 uid="uid://d3cskygn8qu2o"]
 
-[ext_resource type="Script" uid="uid://doq33b633rdmv" path="res://src/resources/tech_tree/tech_node.gd" id="1_5iiau"]
+[ext_resource type="Script" uid="uid://doq33b633rdmv" path="res://core/resources/tech_tree/tech_node.gd" id="1_5iiau"]
 [ext_resource type="Resource" uid="uid://s57aihrdxm2i" path="res://src/upgrades/blank.tres" id="3_7qdx7"]
 
 [resource]

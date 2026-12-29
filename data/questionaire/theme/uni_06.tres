@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://r2de1uotheck"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="1_0vpaf"]
+
+[resource]
+script = ExtResource("1_0vpaf")
+question = "How do you prefer to learn?"
+fantasy_answer = "Through experience and intuition"
+standard_answer = "Through structured study"
+scifi_answer = "Through experimentation and data"
+metadata/_custom_type_script = "uid://31a3vgcu612p"

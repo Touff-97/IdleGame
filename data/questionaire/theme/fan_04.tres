@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://bvm35jw6bb5jq"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="1_l4qlb"]
+
+[resource]
+script = ExtResource("1_l4qlb")
+question = "What is the essence of power?"
+fantasy_answer = "Spirit and will"
+standard_answer = "Tools and infrastructure"
+scifi_answer = "Knowledge and technology"
+alignment = 0
+metadata/_custom_type_script = "uid://31a3vgcu612p"

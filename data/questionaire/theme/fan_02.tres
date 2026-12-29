@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://b0h51o32y5dwb"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="1_8646m"]
+
+[resource]
+script = ExtResource("1_8646m")
+question = "What material fascinates you most?"
+fantasy_answer = "Crystals, runes, enchanted metals"
+standard_answer = "Steel, concrete, alloys"
+scifi_answer = "Nanomaterials, antimatter, dark energy"
+alignment = 0
+metadata/_custom_type_script = "uid://31a3vgcu612p"

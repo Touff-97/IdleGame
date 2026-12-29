@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://dv8e843qwoq40"]
+
+[ext_resource type="PackedScene" uid="uid://w5a3wkm5hu1b" path="res://features/planet/planet.tscn" id="1_gr1qa"]
+[ext_resource type="Script" uid="uid://cceew5qd4fjl8" path="res://core/state/state.gd" id="1_vvgfh"]
+[ext_resource type="Script" uid="uid://mcnpbegasfxc" path="res://features/ui_elements/resource_meters.gd" id="2_thrmg"]
+[ext_resource type="PackedScene" uid="uid://vlu3o2h3cs8r" path="res://features/ui_elements/resource_meter.tscn" id="3_kd85a"]
+[ext_resource type="Texture2D" uid="uid://ytkvgl61a3lj" path="res://icon.svg" id="4_wicp3"]
+[ext_resource type="PackedScene" uid="uid://cp51srbp85lmv" path="res://features/ui_elements/upgrade_item.tscn" id="5_vvgfh"]
+[ext_resource type="Resource" uid="uid://bsjdhfhlbxx1n" path="res://data/upgrades/buildings/ore_mine.tres" id="6_wicp3"]
+[ext_resource type="Resource" uid="uid://tmk6bv3q03nx" path="res://data/upgrades/buildings/crystal_mine.tres" id="7_vvgfh"]
+[ext_resource type="Resource" uid="uid://cvlac81dcieqo" path="res://data/upgrades/buildings/water_mill.tres" id="8_0oncd"]
+
+[node name="GameScreen" type="Control" unique_id=1406030545]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vvgfh")
+metadata/_custom_type_script = "uid://cceew5qd4fjl8"
+
+[node name="GameContainer" type="SubViewportContainer" parent="." unique_id=1067399217]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="GameViewport" type="SubViewport" parent="GameContainer" unique_id=947077275]
+handle_input_locally = false
+size = Vector2i(1920, 1280)
+render_target_update_mode = 4
+
+[node name="PlanetScene" parent="GameContainer/GameViewport" unique_id=1166682171 instance=ExtResource("1_gr1qa")]
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1189733915]
+
+[node name="Margin" type="MarginContainer" parent="GUI" unique_id=248749684]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBox" type="VBoxContainer" parent="GUI/Margin" unique_id=131607197]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="Top" type="HBoxContainer" parent="GUI/Margin/VBox" unique_id=1546631]
+layout_mode = 2
+
+[node name="ResourceMeters" type="HBoxContainer" parent="GUI/Margin/VBox/Top" unique_id=1189165579]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 30
+script = ExtResource("2_thrmg")
+
+[node name="PopulationMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1063584660 instance=ExtResource("3_kd85a")]
+self_modulate = Color(0.41215247, 0.41215247, 0.41215247, 1)
+layout_mode = 2
+
+[node name="OreMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1722088215 instance=ExtResource("3_kd85a")]
+self_modulate = Color(0.41215247, 0.41215247, 0.41215247, 1)
+layout_mode = 2
+
+[node name="CrystalMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1083361414 instance=ExtResource("3_kd85a")]
+self_modulate = Color(0.4392157, 0.8392157, 1, 1)
+layout_mode = 2
+
+[node name="EssenceMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=612046755 instance=ExtResource("3_kd85a")]
+self_modulate = Color(0, 1, 0.5137255, 1)
+layout_mode = 2
+
+[node name="EnergyMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1925108536 instance=ExtResource("3_kd85a")]
+self_modulate = Color(1, 1, 0, 1)
+layout_mode = 2
+
+[node name="ObscurionMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1217457700 instance=ExtResource("3_kd85a")]
+self_modulate = Color(1, 0, 1, 1)
+layout_mode = 2
+
+[node name="Progression" type="HBoxContainer" parent="GUI/Margin/VBox/Top" unique_id=676429475]
+layout_mode = 2
+
+[node name="TechTree" type="TextureButton" parent="GUI/Margin/VBox/Top/Progression" unique_id=122379175]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+size_flags_vertical = 0
+texture_normal = ExtResource("4_wicp3")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Categories" type="VBoxContainer" parent="GUI/Margin/VBox" unique_id=794137441]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+theme_override_constants/separation = 15
+
+[node name="Resources" type="Button" parent="GUI/Margin/VBox/Categories" unique_id=319654505]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "Resources"
+icon = ExtResource("4_wicp3")
+alignment = 0
+expand_icon = true
+
+[node name="Buildings" type="Button" parent="GUI/Margin/VBox/Categories" unique_id=1727414432]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "Buildings"
+icon = ExtResource("4_wicp3")
+alignment = 0
+expand_icon = true
+
+[node name="Investigation" type="Button" parent="GUI/Margin/VBox/Categories" unique_id=244246343]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "Investigation"
+icon = ExtResource("4_wicp3")
+alignment = 0
+expand_icon = true
+
+[node name="Military" type="Button" parent="GUI/Margin/VBox/Categories" unique_id=1108204931]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "Military"
+icon = ExtResource("4_wicp3")
+alignment = 0
+expand_icon = true
+
+[node name="Exploration" type="Button" parent="GUI/Margin/VBox/Categories" unique_id=964247727]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "Exploration"
+icon = ExtResource("4_wicp3")
+alignment = 0
+expand_icon = true
+
+[node name="Gouvernment" type="Button" parent="GUI/Margin/VBox/Categories" unique_id=884533422]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "Gouvernment"
+icon = ExtResource("4_wicp3")
+alignment = 0
+expand_icon = true
+
+[node name="Upgrades" type="HBoxContainer" parent="GUI/Margin/VBox" unique_id=872071754]
+layout_mode = 2
+
+[node name="Left" type="HFlowContainer" parent="GUI/Margin/VBox/Upgrades" unique_id=208507170]
+custom_minimum_size = Vector2(557, 320)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+
+[node name="UpgradeItem1" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=1522302488 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+building = ExtResource("6_wicp3")
+
+[node name="UpgradeItem2" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=341384939 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+building = ExtResource("7_vvgfh")
+
+[node name="UpgradeItem3" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=38520724 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+building = ExtResource("8_0oncd")
+
+[node name="UpgradeItem4" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=968957707 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem5" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=1800147590 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem6" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=611648185 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem7" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=212502326 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem8" parent="GUI/Margin/VBox/Upgrades/Left" unique_id=358785104 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="Right" type="HFlowContainer" parent="GUI/Margin/VBox/Upgrades" unique_id=146981058]
+custom_minimum_size = Vector2(557, 320)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+
+[node name="UpgradeItem9" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=1666704842 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem10" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=2049390010 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem11" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=1771114977 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem12" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=208854291 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem13" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=4059683 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem14" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=1482693415 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem15" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=384346671 instance=ExtResource("5_vvgfh")]
+layout_mode = 2
+
+[node name="UpgradeItem16" parent="GUI/Margin/VBox/Upgrades/Right" unique_id=1396998258 instance=ExtResource("5_vvgfh")]
+layout_mode = 2

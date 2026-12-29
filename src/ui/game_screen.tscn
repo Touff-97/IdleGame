@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://8ga18vtb5ov6"]
 
 [ext_resource type="Script" uid="uid://bc4e127tpeq04" path="res://src/ui/game_screen.gd" id="1_v3e1y"]
-[ext_resource type="PackedScene" uid="uid://vlu3o2h3cs8r" path="res://src/ui/resource_meter.tscn" id="2_cmgmf"]
-[ext_resource type="PackedScene" uid="uid://w5a3wkm5hu1b" path="res://src/planet/planet.tscn" id="2_vcgks"]
-[ext_resource type="Script" uid="uid://mcnpbegasfxc" path="res://src/ui/resource_meters.gd" id="3_kq1i8"]
-[ext_resource type="PackedScene" uid="uid://cp51srbp85lmv" path="res://src/ui/upgrade_item.tscn" id="4_6twoh"]
-[ext_resource type="Resource" uid="uid://yxs431ymuyba" path="res://src/bank/bank.tres" id="4_k34xe"]
-[ext_resource type="Resource" uid="uid://bxmrafc5djsju" path="res://src/upgrades/buildings/ore_mine.tres" id="7_k34xe"]
-[ext_resource type="Resource" uid="uid://cq63lsw2knhc0" path="res://src/upgrades/buildings/crystal_mine.tres" id="8_3e4av"]
+[ext_resource type="PackedScene" uid="uid://vlu3o2h3cs8r" path="res://features/ui_elements/resource_meter.tscn" id="2_cmgmf"]
+[ext_resource type="PackedScene" uid="uid://w5a3wkm5hu1b" path="res://features/planet/planet.tscn" id="2_vcgks"]
+[ext_resource type="Script" uid="uid://mcnpbegasfxc" path="res://features/ui_elements/resource_meters.gd" id="3_kq1i8"]
+[ext_resource type="PackedScene" uid="uid://cp51srbp85lmv" path="res://features/ui_elements/upgrade_item.tscn" id="4_6twoh"]
 [ext_resource type="Texture2D" uid="uid://ytkvgl61a3lj" path="res://icon.svg" id="8_xpd84"]
-[ext_resource type="Resource" uid="uid://bbn0lber31xod" path="res://src/upgrades/buildings/essence_mine.tres" id="9_7j0ch"]
-[ext_resource type="Resource" uid="uid://ch1w0gi77tgdl" path="res://src/upgrades/buildings/energy_mine.tres" id="10_k34xe"]
 
 [node name="GameScreen" type="Control" unique_id=82936584]
 layout_mode = 3
@@ -58,7 +53,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 30
 script = ExtResource("3_kq1i8")
-bank = ExtResource("4_k34xe")
 
 [node name="PopulationMeter" parent="Margin/VBox/Top/ResourceMeters" unique_id=1063584660 instance=ExtResource("2_cmgmf")]
 self_modulate = Color(0.41215247, 0.41215247, 0.41215247, 1)
@@ -162,35 +156,27 @@ theme_override_constants/v_separation = 15
 
 [node name="OreMineUpgrade" parent="Margin/VBox/Upgrades/Left" unique_id=1522302488 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("7_k34xe")
 
 [node name="CrystalMineUpgrade" parent="Margin/VBox/Upgrades/Left" unique_id=1940816210 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("8_3e4av")
 
 [node name="EssenceMineUpgrade" parent="Margin/VBox/Upgrades/Left" unique_id=1605966796 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("9_7j0ch")
 
 [node name="EnergyMineUpgrade" parent="Margin/VBox/Upgrades/Left" unique_id=99610056 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("10_k34xe")
 
 [node name="OreMineUpgrade2" parent="Margin/VBox/Upgrades/Left" unique_id=239219627 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("7_k34xe")
 
 [node name="CrystalMineUpgrade2" parent="Margin/VBox/Upgrades/Left" unique_id=1313855084 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("8_3e4av")
 
 [node name="EssenceMineUpgrade2" parent="Margin/VBox/Upgrades/Left" unique_id=1749761650 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("9_7j0ch")
 
 [node name="EnergyMineUpgrade2" parent="Margin/VBox/Upgrades/Left" unique_id=649419851 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("10_k34xe")
 
 [node name="Right" type="HFlowContainer" parent="Margin/VBox/Upgrades" unique_id=59006732]
 custom_minimum_size = Vector2(557, 320)
@@ -202,32 +188,24 @@ theme_override_constants/v_separation = 15
 
 [node name="OreMineUpgrade" parent="Margin/VBox/Upgrades/Right" unique_id=1648794773 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("7_k34xe")
 
 [node name="CrystalMineUpgrade" parent="Margin/VBox/Upgrades/Right" unique_id=937034859 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("8_3e4av")
 
 [node name="EssenceMineUpgrade" parent="Margin/VBox/Upgrades/Right" unique_id=1940263115 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("9_7j0ch")
 
 [node name="EnergyMineUpgrade" parent="Margin/VBox/Upgrades/Right" unique_id=1640139039 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("10_k34xe")
 
 [node name="OreMineUpgrade2" parent="Margin/VBox/Upgrades/Right" unique_id=99604690 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("7_k34xe")
 
 [node name="CrystalMineUpgrade2" parent="Margin/VBox/Upgrades/Right" unique_id=1745539207 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("8_3e4av")
 
 [node name="EssenceMineUpgrade2" parent="Margin/VBox/Upgrades/Right" unique_id=429935306 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("9_7j0ch")
 
 [node name="EnergyMineUpgrade2" parent="Margin/VBox/Upgrades/Right" unique_id=197292715 instance=ExtResource("4_6twoh")]
 layout_mode = 2
-item = ExtResource("10_k34xe")

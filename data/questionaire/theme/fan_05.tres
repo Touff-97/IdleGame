@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TestQuestion" format=3 uid="uid://ddq7bxqos3e5t"]
+
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="1_wp7at"]
+
+[resource]
+script = ExtResource("1_wp7at")
+question = "You find an ancient ritual circle. What do you do?"
+fantasy_answer = "Attempt to activate it"
+standard_answer = "Document it for study"
+scifi_answer = "Analyze its geometry and energy"
+alignment = 0
+metadata/_custom_type_script = "uid://31a3vgcu612p"

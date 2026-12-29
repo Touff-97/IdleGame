@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1aet0s8picqx"]
+
+[ext_resource type="Script" uid="uid://dclh8m404la8s" path="res://features/ui_elements/building_button.gd" id="1_6a1fd"]
+
+[node name="BuildingButton" type="Button" unique_id=1797962853]
+script = ExtResource("1_6a1fd")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
