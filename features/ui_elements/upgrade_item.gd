@@ -13,14 +13,12 @@ class_name UpgradeItem
 
 @onready var upgrade_timer: Timer = $UpgradeTimer
 @onready var upgrade_time_label: Label = $UpgradeOverlay/UpgradeTime
-@onready var upgrade_to_level: Label = $UpgradeOverlay/Header/UpgradeToLevel
+@onready var upgrade_to_level: Label = $UpgradeOverlay/Header/Margin/UpgradeToLevel
 
 @onready var tick_timer: Timer = $TickTimer
 @onready var production_timer: Timer = $ProductionTimer
 
 @export var building : BuildingDef
-
-var upgrade_elapsed_time : int = 0
 
 signal inspected
 
@@ -28,19 +26,69 @@ signal inspected
 ################################ SIGNALS ################################
 #########################################################################
 func _ready() -> void:
-	if building:
-		GameManager.simulation.add_building(building)
+	if not building:
+		return
+	
+	GameManager.simulation.add_building(building)
+	add_to_group(building.upgrade_type)
+	item_name_label.text = building.id.capitalize()
+
+
+func _process(_delta: float) -> void:
+	if not building:
+		return
+	
+	if int(quantity_label.text) < GameManager.state.get_level(building.id):
+		quantity_label.text = "%d" % GameManager.state.get_level(building.id)
+	
+	print(GameManager.simulation.get_status(building.id))
+	match GameManager.simulation.get_status(building.id):
+		0: # Available
+			disabled(false)
+			locked(false)
+			upgrading(false)
+			
+			upgrade_button.visible = true
+			item_name.visible = true
+			quantity.visible = true
+		1: # Not registered or unlocked
+			locked(true)
+			
+			upgrade_button.visible = false
+			item_name.visible = true
+			quantity.visible = false
+		2: # Doesn't meet requirements
+			disabled(true)
+			
+			upgrade_button.visible = false
+			item_name.visible = true
+			quantity.visible = true
+		3: # Is currently upgrading
+			upgrading(true)
+			
+			upgrade_button.visible = false
+			item_name.visible = false
+			quantity.visible = true
+			
+			var remaining_time : float = GameManager.state.get_job(building.id)
+			var hours : int = floor(remaining_time / 3600.0)
+			var minutes : int = floor(remaining_time / 60.0) - (hours * 60)
+			var seconds : int = floor(remaining_time - (hours * 3600) - (minutes * 60))
+			upgrade_time_label.text = "%dh %dm %ds" % [ hours, minutes, seconds ] if remaining_time >= 3600 else "%dm %ds" % [ minutes, seconds ] if remaining_time >= 60 else "%ds" % seconds 
+		4: # A building of its category is upgrading
+			disabled(true)
+			
+			upgrade_button.visible = false
+			item_name.visible = true
+			quantity.visible = true
+		5: # Unaffordable
+			disabled(true)
+			upgrading(false)
+			
+			upgrade_button.visible = false
+			item_name.visible = true
+			quantity.visible = true
 		
-		add_to_group(building.upgrade_type)
-		
-		if GameManager.simulation.has_definition(building.id):
-			unlock()
-		
-		if not GameManager.simulation.can_afford(building.id):
-			disable()
-		
-		if is_unlocked() and is_built():
-			production_timer.start()
 
 
 func _on_pressed() -> void:
@@ -49,102 +97,21 @@ func _on_pressed() -> void:
 
 func _on_upgrade_button_pressed() -> void:
 	GameManager.simulation.buy(building.id)
-	GameManager.unlock_upgrade(building)
-	
-	var upgrade_time : float = GameManager.simulation.get_upgrade_time(building.id)
-	var hours : int = floor(upgrade_time/ 3600.0)
-	var minutes : int = floor(upgrade_time / 60.0) - (hours * 60)
-	var seconds : int = floor(upgrade_time - (hours * 3600) - (minutes * 60))
-	upgrade_time_label.text = "%dh %dm %ds" % [ hours, minutes, seconds ] if (upgrade_time - upgrade_elapsed_time) >= 3600 else "%dm %ds" % [ minutes, seconds ] if (upgrade_time - upgrade_elapsed_time) >= 60 else "%ds" % seconds 
-	
-	upgrade_to_level.text = "%d" % GameManager.state.get_level(building.id)
-	
-	upgrade_button.hide()
-	item_name.hide()
-	upgrade_overlay.show()
-	
-	disable_overlay.modulate = Color(1,1,1,0)
-	
-	upgrade_timer.start(building.upgrade_time)
-	tick_timer.start()
-
-
-func _on_upgrade_timer_timeout() -> void:
-	for up in get_tree().get_nodes_in_group(building.upgrade_type):
-		if not up.building == building:
-			up.enable()
-	
-	tick_timer.stop()
-	if production_timer.is_stopped():
-		production_timer.start()
-	
-	upgrade_elapsed_time = 0
-	upgrade_overlay.hide()
-	
-	quantity_label.text = "%d" % GameManager.state.get_level(building.id)
-	
-	upgrade_button.show()
-	disable_overlay.modulate = Color(1,1,1,1)
-	
-	if not GameManager.simulation.can_afford(building.id):
-		disable()
-
-
-func _on_tick_timer_timeout() -> void:
-	upgrade_elapsed_time += 1
-	
-	var upgrade_time : float = GameManager.simulation.get_upgrade_time(building.id)
-	var hours : int = floor((upgrade_time - upgrade_elapsed_time) / 3600.0)
-	var minutes : int = floor((upgrade_time - upgrade_elapsed_time) / 60.0) - (hours * 60)
-	var seconds : int = floor((upgrade_time - upgrade_elapsed_time) - (hours * 3600) - (minutes * 60))
-	upgrade_time_label.text = "%dh %dm %ds" % [ hours, minutes, seconds ] if (upgrade_time - upgrade_elapsed_time) >= 3600 else "%dm %ds" % [ minutes, seconds ] if (upgrade_time - upgrade_elapsed_time) >= 60 else "%ds" % seconds 
-
-
-func _on_production_timer_timeout() -> void:
-	if is_unlocked():
-		GameManager.simulation.tick_building(building, production_timer.wait_time)
+	upgrade_to_level.text = "%d" % (GameManager.state.get_level(building.id) + 1)
 
 
 ################################ HELPERS ################################
 #########################################################################
-func is_built(id: StringName = building.id) -> bool:
-	return GameManager.state.get_level(id) > 0
 
 
-func disable() -> void:
-	if is_unlocked():
-		upgrade_button.hide()
-		item_name.show()
-		disable_overlay.show()
+func disabled(_is_disabled: bool) -> void:
+	disable_overlay.visible = _is_disabled
 
 
-func enable() -> void:
-	if is_unlocked():
-		upgrade_button.show()
-		item_name.show()
-		disable_overlay.hide()
+func locked(is_locked: bool) -> void:
+	locked_overlay.visible = is_locked
 
 
-func is_unlocked() -> bool:
-	for requirement in building.upgrade_requirements:
-		if not GameManager.simulation.has_definition(requirement):
-			print("Upgrade requirement is not found")
-			return false
-		
-		if not is_built(requirement):
-			print("Upgrade requirement is not built")
-			return false
-		
-		if not GameManager.state.get_level(requirement) < building.upgrade_requirements[requirement]:
-			print("Upgrade requirement does not meet the level needed")
-			return false
-	
-	return true
-
-
-func unlock() -> void:
-	if is_unlocked():
-		locked_overlay.hide()
-		upgrade_button.show()
-		item_name.show()
-		quantity.show()
+func upgrading(is_upgrading: bool) -> void:
+	upgrade_overlay.visible = is_upgrading
+	disable_overlay.modulate = Color(1, 1, 1, int(not is_upgrading))

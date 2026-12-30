@@ -14,9 +14,9 @@ func _ready() -> void:
 
 
 func _on_resources_changed() -> void:
-	population_meter.quantity.text = str(GameManager.state.population)
-	ore_meter.quantity.text = str(GameManager.state.resources.get_resource(&"ore"))
-	crystal_meter.quantity.text = str(GameManager.state.resources.get_resource(&"crystal"))
-	essence_meter.quantity.text = str(GameManager.state.resources.get_resource(&"essence"))
-	energy_meter.quantity.text = "%s/%s" % [ GameManager.simulation.get_power_demand(), GameManager.simulation.get_power_supply() ]
-	obscurion_meter.quantity.text = str(GameManager.state.resources.get_resource(&"obscurion"))
+	population_meter.quantity.text = "%d" % GameManager.state.population
+	ore_meter.quantity.text = "%.1f" % GameManager.state.resources.get_resource(&"ore")
+	crystal_meter.quantity.text = "%.1f" % GameManager.state.resources.get_resource(&"crystal")
+	essence_meter.quantity.text = "%.1f" % GameManager.state.resources.get_resource(&"essence")
+	energy_meter.quantity.text = "%.1f/%.1f" % [ GameManager.simulation.get_power_demand(), GameManager.simulation.get_power_supply() ]
+	obscurion_meter.quantity.text = "%.1f" % GameManager.state.resources.get_resource(&"obscurion")

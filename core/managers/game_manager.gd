@@ -10,10 +10,5 @@ func _ready() -> void:
 	simulation.game_state = state
 
 
-func unlock_upgrade(building: BuildingDef) -> void:
-	if not simulation.has_definition(building.id):
-		simulation.add_building(building)
-	
-	for up in get_tree().get_nodes_in_group(building.upgrade_type):
-		if not up.building == building:
-			up.disable()
+func _process(delta: float) -> void:
+	simulation.tick(delta)

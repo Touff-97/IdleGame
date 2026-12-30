@@ -1,14 +1,17 @@
 [gd_resource type="Resource" script_class="BuildingDef" format=3 uid="uid://bsjdhfhlbxx1n"]
 
-[ext_resource type="Script" uid="uid://t7bap1gp2m06" path="res://core/definitions/building_def.gd" id="1_vwanc"]
+[ext_resource type="Script" uid="uid://t7bap1gp2m06" path="res://core/definitions/building_def.gd" id="1_oid60"]
 
 [resource]
-script = ExtResource("1_vwanc")
+script = ExtResource("1_oid60")
 id = &"ore_mine"
 base_cost = Dictionary[StringName, float]({
 &"ore": 10.0
 })
-cost_growth = 1.15
+upgrade_time = 6.0
+upgrade_type = "buildings"
+upgrade_genre = "fantasy"
+growth = 1.15
 production = Dictionary[StringName, float]({
 &"ore": 1.0
 })

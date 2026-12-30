@@ -10,13 +10,13 @@ func _ready() -> void:
 	simulation = Simulation.new()
 	simulation.game_state = game_state
 	
-	var ore_mine := load("res://data/buildings/ore_mine.tres")
+	var ore_mine := load("res://data/upgrades/buildings/ore_mine.tres")
 	simulation.add_building(ore_mine)
 	
-	var water_mill := load("res://data/buildings/water_mill.tres")
+	var water_mill := load("res://data/upgrades/buildings/water_mill.tres")
 	simulation.add_building(water_mill)
 	
-	var crystal_mine := load("res://data/buildings/crystal_mine.tres")
+	var crystal_mine := load("res://data/upgrades/buildings/crystal_mine.tres")
 	simulation.add_building(crystal_mine)
 	
 	print("Resources: %s" % game_state.resources.get_resources())

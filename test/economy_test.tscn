@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdahdoptgnr7i"]
 
-[ext_resource type="Script" uid="uid://he3cpx2r5nmt" path="res://core/test/economy_test.gd" id="1_ojgtk"]
+[ext_resource type="Script" uid="uid://he3cpx2r5nmt" path="res://test/economy_test.gd" id="1_ojgtk"]
 [ext_resource type="Script" uid="uid://t7bap1gp2m06" path="res://core/definitions/building_def.gd" id="2_pekka"]
 [ext_resource type="Resource" uid="uid://bsjdhfhlbxx1n" path="res://data/upgrades/buildings/ore_mine.tres" id="3_nwn01"]
 [ext_resource type="Resource" uid="uid://tmk6bv3q03nx" path="res://data/upgrades/buildings/crystal_mine.tres" id="4_8x80x"]
