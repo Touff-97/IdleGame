@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://he3cpx2r5nmt" path="res://test/economy_test.gd" id="1_ojgtk"]
 [ext_resource type="Script" uid="uid://t7bap1gp2m06" path="res://core/definitions/building_def.gd" id="2_pekka"]
-[ext_resource type="Resource" uid="uid://bsjdhfhlbxx1n" path="res://data/upgrades/buildings/ore_mine.tres" id="3_nwn01"]
-[ext_resource type="Resource" uid="uid://tmk6bv3q03nx" path="res://data/upgrades/buildings/crystal_mine.tres" id="4_8x80x"]
-[ext_resource type="Resource" uid="uid://cvlac81dcieqo" path="res://data/upgrades/buildings/water_mill.tres" id="5_4jpys"]
+[ext_resource type="Resource" uid="uid://bsjdhfhlbxx1n" path="res://data/upgrades/resources/ore_mine.tres" id="3_nwn01"]
+[ext_resource type="Resource" uid="uid://tmk6bv3q03nx" path="res://data/upgrades/resources/crystal_mine.tres" id="4_8x80x"]
+[ext_resource type="Resource" uid="uid://cvlac81dcieqo" path="res://data/upgrades/resources/water_mill.tres" id="5_4jpys"]
 
 [node name="EconomyTest" type="Control" unique_id=1364428809]
 layout_mode = 3

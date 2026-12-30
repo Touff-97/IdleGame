@@ -1,6 +1,32 @@
 [gd_scene format=3 uid="uid://ca5v5bdaw1wux"]
 
 [ext_resource type="Script" uid="uid://cg2gsd3g8ctv7" path="res://features/states/test_screen.gd" id="1_ms8vr"]
+[ext_resource type="Script" uid="uid://31a3vgcu612p" path="res://core/resources/questionaire/test_question.gd" id="2_8q0l7"]
+[ext_resource type="Resource" uid="uid://ckmca13k8knvk" path="res://data/questionaire/theme/uni_01.tres" id="3_xsp3s"]
+[ext_resource type="Resource" uid="uid://cv338p0sj0318" path="res://data/questionaire/theme/uni_02.tres" id="4_uub01"]
+[ext_resource type="Resource" uid="uid://diap0eth1djo4" path="res://data/questionaire/theme/uni_03.tres" id="5_nkta4"]
+[ext_resource type="Resource" uid="uid://wd1jv4fkuvd5" path="res://data/questionaire/theme/uni_04.tres" id="6_uwstb"]
+[ext_resource type="Resource" uid="uid://bmuiswjress30" path="res://data/questionaire/theme/uni_05.tres" id="7_h3paa"]
+[ext_resource type="Resource" uid="uid://r2de1uotheck" path="res://data/questionaire/theme/uni_06.tres" id="8_agpgs"]
+[ext_resource type="Resource" uid="uid://cm3npxelf3a56" path="res://data/questionaire/theme/uni_07.tres" id="9_8hslv"]
+[ext_resource type="Resource" uid="uid://cm7x1noinlfdk" path="res://data/questionaire/theme/uni_08.tres" id="10_as113"]
+[ext_resource type="Resource" uid="uid://c4a6wxa0w6i7s" path="res://data/questionaire/theme/uni_09.tres" id="11_hpmy2"]
+[ext_resource type="Resource" uid="uid://eeijjjedxyte" path="res://data/questionaire/theme/uni_10.tres" id="12_3juqv"]
+[ext_resource type="Resource" uid="uid://3diu0wp4wrd" path="res://data/questionaire/theme/fan_01.tres" id="13_qp0u6"]
+[ext_resource type="Resource" uid="uid://b0h51o32y5dwb" path="res://data/questionaire/theme/fan_02.tres" id="14_m6os2"]
+[ext_resource type="Resource" uid="uid://patpx7h6otk5" path="res://data/questionaire/theme/fan_03.tres" id="15_f2s0s"]
+[ext_resource type="Resource" uid="uid://bvm35jw6bb5jq" path="res://data/questionaire/theme/fan_04.tres" id="16_sp1yl"]
+[ext_resource type="Resource" uid="uid://ddq7bxqos3e5t" path="res://data/questionaire/theme/fan_05.tres" id="17_ad0o4"]
+[ext_resource type="Resource" uid="uid://c68e64rpknedl" path="res://data/questionaire/theme/sta_01.tres" id="18_3gj8h"]
+[ext_resource type="Resource" uid="uid://dexod5ylvybc7" path="res://data/questionaire/theme/sta_02.tres" id="19_1ffsj"]
+[ext_resource type="Resource" uid="uid://by3m7xeppnqyg" path="res://data/questionaire/theme/sta_03.tres" id="20_c8ee4"]
+[ext_resource type="Resource" uid="uid://dc6hnsevqi2tr" path="res://data/questionaire/theme/sta_04.tres" id="21_serfy"]
+[ext_resource type="Resource" uid="uid://dml58rgvc5m4w" path="res://data/questionaire/theme/sta_05.tres" id="22_0xwoj"]
+[ext_resource type="Resource" uid="uid://dgiqjt8dhoygf" path="res://data/questionaire/theme/sci_01.tres" id="23_lxvhg"]
+[ext_resource type="Resource" uid="uid://bshbaxweruff8" path="res://data/questionaire/theme/sci_02.tres" id="24_d3j0r"]
+[ext_resource type="Resource" uid="uid://cps3jwmnmvb5v" path="res://data/questionaire/theme/sci_03.tres" id="25_15rqp"]
+[ext_resource type="Resource" uid="uid://c45mhfmcds2pf" path="res://data/questionaire/theme/sci_04.tres" id="26_kom6x"]
+[ext_resource type="Resource" uid="uid://bde4dwfvp67l1" path="res://data/questionaire/theme/sci_05.tres" id="27_23b2w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ms8vr"]
 bg_color = Color(1, 1, 1, 1)
@@ -36,6 +62,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ms8vr")
+universal_questions = Array[ExtResource("2_8q0l7")]([ExtResource("3_xsp3s"), ExtResource("4_uub01"), ExtResource("5_nkta4"), ExtResource("6_uwstb"), ExtResource("7_h3paa"), ExtResource("8_agpgs"), ExtResource("9_8hslv"), ExtResource("10_as113"), ExtResource("11_hpmy2"), ExtResource("12_3juqv")])
+fantasy_questions = Array[ExtResource("2_8q0l7")]([ExtResource("13_qp0u6"), ExtResource("14_m6os2"), ExtResource("15_f2s0s"), ExtResource("16_sp1yl"), ExtResource("17_ad0o4")])
+standard_questions = Array[ExtResource("2_8q0l7")]([ExtResource("18_3gj8h"), ExtResource("19_1ffsj"), ExtResource("20_c8ee4"), ExtResource("21_serfy"), ExtResource("22_0xwoj")])
+scifi_questions = Array[ExtResource("2_8q0l7")]([ExtResource("23_lxvhg"), ExtResource("24_d3j0r"), ExtResource("25_15rqp"), ExtResource("26_kom6x"), ExtResource("27_23b2w")])
 
 [node name="FantasyMeter" type="Panel" parent="." unique_id=882541568]
 custom_minimum_size = Vector2(240, 240)

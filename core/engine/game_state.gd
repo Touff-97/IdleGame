@@ -1,8 +1,14 @@
 extends RefCounted
 class_name GameState
 
+@export_category("Setting")
+@export var major_theme : StringName
+@export var minor_theme : StringName
+@export var playstyle : StringName
+@export_category("Resources")
 @export var population : int = 1
 @export var resources : Resources = Resources.new()
+@export_category("Definitions")
 @export var levels : Dictionary[StringName, int]
 @export var jobs : Dictionary[StringName, float]
 

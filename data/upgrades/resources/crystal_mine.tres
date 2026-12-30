@@ -9,8 +9,7 @@ base_cost = Dictionary[StringName, float]({
 &"ore": 20.0
 })
 upgrade_time = 5.0
-upgrade_type = "buildings"
-upgrade_genre = "fantasy"
+upgrade_type = "resources"
 growth = 1.15
 production = Dictionary[StringName, float]({
 &"crystal": 0.5

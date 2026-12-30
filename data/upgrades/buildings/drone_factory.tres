@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3 uid="uid://bdbywg4kmiiuj"]
+
+[ext_resource type="Script" uid="uid://t7bap1gp2m06" path="res://core/definitions/building_def.gd" id="1_mvop2"]
+
+[resource]
+script = ExtResource("1_mvop2")
+id = &"drone_factory"
+base_cost = Dictionary[StringName, float]({
+&"crystal": 10.0,
+&"ore": 25.0
+})
+upgrade_time = 30.0
+upgrade_type = "buildings"
+major_settings = Array[StringName]([&"standard"])
+growth = 1.15
+metadata/_custom_type_script = "uid://t7bap1gp2m06"

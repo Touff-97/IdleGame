@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://ytkvgl61a3lj" path="res://icon.svg" id="1_uo686"]
 [ext_resource type="Script" uid="uid://cici3djn1id2t" path="res://features/ui_elements/upgrade_item.gd" id="2_dnsa1"]
 
-[node name="UpgradeItem" type="TextureButton" unique_id=1522302488 groups=["upgrade"]]
+[node name="UpgradeItem1" type="TextureButton" unique_id=1522302488 groups=["upgrade"]]
 clip_children = 2
 custom_minimum_size = Vector2(120, 120)
 texture_normal = ExtResource("1_uo686")

@@ -13,14 +13,21 @@ extends State
 @onready var check_2: CheckBox = $Questionaire/Margin/VBox/Answer2/CheckBox
 @onready var check_3: CheckBox = $Questionaire/Margin/VBox/Answer3/CheckBox
 
+@export var universal_questions : Array[TestQuestion]
+@export var fantasy_questions : Array[TestQuestion]
+@export var standard_questions : Array[TestQuestion]
+@export var scifi_questions : Array[TestQuestion]
+
 @export var questions : Array[TestQuestion]
-@export var question_number : int = 1
+
+@export var question_number : float = 1.0
 @export var fantasy_answers : int = 0
 @export var standard_answers : int = 0
 @export var sci_fi_answers : int = 0
 
-var major : String
-var minor : String
+var major : StringName = &""
+var minor : StringName = &""
+var style : StringName = &""
 
 
 func _ready() -> void:
@@ -29,61 +36,46 @@ func _ready() -> void:
 
 func load_question() -> TestQuestion:
 	print("[%d/10]" % question_number)
-	
-	var valid_questions : Array[TestQuestion]
-	
-	var path := "res://data/questionaire/theme/"
-	var dir = DirAccess.open(path)
-	if dir:
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		while file_name != "" and file_name.get_extension() == "tres":
-			print(file_name)
-			if not dir.current_is_dir():
-				var res_file = ResourceLoader.load(path + file_name)
-				
-				if not res_file in questions:
-					if question_number < 5: # Serve universal questions
-						if res_file.alignment == -1:
-							valid_questions.append(res_file)
-					else: # Serve weighted questions towards influence with a chance of universal ones
-						var uni_rand := randf()
-						if uni_rand < 0.3:
-							if res_file.alignment == -1:
-								valid_questions.append(res_file)
-						else:
-							var rand := randf()
-							if res_file.alignment == 0 and fantasy_answers / 10.0 > rand:
-								valid_questions.append(res_file)
-							elif res_file.alignment == 1 and standard_answers / 10.0 > rand:
-								valid_questions.append(res_file)
-							elif res_file.alignment == 2 and sci_fi_answers / 10.0 > rand:
-								valid_questions.append(res_file)
-			
-			file_name = dir.get_next()
+	if question_number < 5.0: # Serve universal questions
+		questions.append(pick_question(universal_questions))
+	elif question_number < 10.0: # Serve weighted questions towards influence with a chance of universal ones
+		if major == &"":
+			major = &"fantasy" if (fantasy_answers / question_number) > (standard_answers / question_number) and (fantasy_answers / question_number) > (sci_fi_answers / question_number) else \
+					&"standard" if (standard_answers / question_number) > (fantasy_answers / question_number) and (standard_answers / question_number) > (sci_fi_answers / question_number) else \
+					&"scifi"
+			fantasy_answers = 0
+			standard_answers = 0
+			sci_fi_answers = 0
+		
+		var uni_rand := randf()
+		if uni_rand < 0.25:
+			questions.append(pick_question(universal_questions))
+		else:
+			if major == &"fantasy":
+				questions.append(pick_question(fantasy_questions))
+			elif major == &"standard":
+				questions.append(pick_question(standard_questions))
+			elif major == &"scifi":
+				questions.append(pick_question(scifi_questions))
 	else:
-		print("An error occurred when trying to access the path.")
+		if minor == &"":
+			minor = &"fantasy" if (fantasy_answers / question_number) > (standard_answers / question_number) and (fantasy_answers / question_number) > (sci_fi_answers / question_number) else \
+					&"standard" if (standard_answers / question_number) > (fantasy_answers / question_number) and (standard_answers / question_number) > (sci_fi_answers / question_number) else \
+					&"scifi"
 	
-	question_number += 1
-	
-	valid_questions.shuffle()
-	
-	var chosen : TestQuestion = valid_questions.pick_random()
-	questions.append(chosen)
+	question_number += 1.0
 	print(questions)
 	
-	return chosen
+	return questions[-1]
+
+
+func pick_question(question_pool: Array[TestQuestion]) -> TestQuestion:
+	question_pool.shuffle()
+	return question_pool.pop_at(randi_range(0, question_pool.size() - 1))
 
 
 func populate_question(q: TestQuestion) -> void:
 	question.text = q.question
-	
-	var answer_order : Array[int] = [1, 2, 3]
-	answer_order.shuffle()
-	
-	#get("answer_%s" % answer_order[0]).text = q.fantasy_answer
-	#get("answer_%s" % answer_order[1]).text = q.standard_answer
-	#get("answer_%s" % answer_order[2]).text = q.scifi_answer
 	answer_1.text = q.fantasy_answer
 	answer_2.text = q.standard_answer
 	answer_3.text = q.scifi_answer
@@ -91,10 +83,13 @@ func populate_question(q: TestQuestion) -> void:
 
 func _on_continue_button_pressed() -> void:
 	if check_1.button_pressed:
+		check_1.button_pressed = false
 		fantasy_answers += 1
 	elif check_2.button_pressed:
+		check_2.button_pressed = false
 		standard_answers += 1
 	elif check_3.button_pressed:
+		check_3.button_pressed = false
 		sci_fi_answers += 1
 	
 	if question_number <= 10:
@@ -111,29 +106,9 @@ func _on_continue_button_pressed() -> void:
 		
 		populate_question(load_question())
 	else:
-		print("Fantasy Grade: [%d/10]" % fantasy_answers)
-		print("Standard Grade: [%d/10]" % standard_answers)
-		print("Sci-Fi Grade: [%d/10]" % sci_fi_answers)
-		if fantasy_answers > standard_answers and fantasy_answers >= sci_fi_answers:
-			major = "Fantasy"
-			if standard_answers > sci_fi_answers:
-				minor = "Standard"
-			else:
-				minor = "Sci-Fi"
-		elif standard_answers > fantasy_answers and standard_answers >= sci_fi_answers:
-			major = "Standard"
-			if fantasy_answers > sci_fi_answers:
-				minor = "Fantasy"
-			else:
-				minor = "Sci-Fi"
-		elif sci_fi_answers > fantasy_answers and sci_fi_answers > standard_answers:
-			major = "Sci-Fi"
-			if standard_answers > fantasy_answers:
-				minor = "Standard"
-			else:
-				minor = "Fantasy"
-		
 		print("Major influence: %s" % major)
 		print("Minor influence: %s" % minor)
+		
+		GameManager.start_game(major, minor, style)
 		
 		push_state.emit(StateStackMachine.STATES.GAME_SCREEN)

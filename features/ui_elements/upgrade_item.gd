@@ -29,7 +29,6 @@ func _ready() -> void:
 	if not building:
 		return
 	
-	GameManager.simulation.add_building(building)
 	add_to_group(building.upgrade_type)
 	item_name_label.text = building.id.capitalize()
 
@@ -41,7 +40,6 @@ func _process(_delta: float) -> void:
 	if int(quantity_label.text) < GameManager.state.get_level(building.id):
 		quantity_label.text = "%d" % GameManager.state.get_level(building.id)
 	
-	print(GameManager.simulation.get_status(building.id))
 	match GameManager.simulation.get_status(building.id):
 		0: # Available
 			disabled(false)
