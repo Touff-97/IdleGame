@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bcs26ig1rurq0"]
+
+[ext_resource type="Script" uid="uid://60sro4gc47as" path="res://features/ui_elements/choose_advancements.gd" id="1_5o3ur"]
+[ext_resource type="Texture2D" uid="uid://ytkvgl61a3lj" path="res://icon.svg" id="1_vpl4h"]
+
+[node name="ChooseAdvancementsScreen" type="Control" unique_id=1584825230]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5o3ur")
+is_main = false
+metadata/_custom_type_script = "uid://cceew5qd4fjl8"
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1588164685]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -544.0
+offset_top = -315.0
+offset_right = 544.0
+offset_bottom = 315.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=1927262344]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=1137036271]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="Panel/Margin/VBox" unique_id=844933344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Choose an Advancement!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox" unique_id=670683820]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Advancement1" type="PanelContainer" parent="Panel/Margin/VBox/HBox" unique_id=294408875]
+custom_minimum_size = Vector2(320, 420)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/HBox/Advancement1" unique_id=655328477]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement1/Margin" unique_id=786222457]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1819198471]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "Title"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1099916207]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_vpl4h")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1039474070]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Description"
+autowrap_mode = 3
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1375115731]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/HBox" unique_id=1141229575]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Target"
+vertical_alignment = 1
+
+[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/HBox" unique_id=1113910480]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Stat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/HBox" unique_id=441943682]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "x1.0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Panel/Margin/VBox/HBox/Advancement1" unique_id=1898268844]
+layout_mode = 2
+flat = true
+
+[node name="Advancement2" type="PanelContainer" parent="Panel/Margin/VBox/HBox" unique_id=761474478]
+custom_minimum_size = Vector2(320, 420)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/HBox/Advancement2" unique_id=1636476273]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement2/Margin" unique_id=1235688025]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=1155205162]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "Title"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=695239061]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_vpl4h")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=1733627818]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Description"
+autowrap_mode = 3
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=1425816606]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/HBox" unique_id=1458171685]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Target"
+vertical_alignment = 1
+
+[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/HBox" unique_id=1958476676]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Stat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/HBox" unique_id=2130331846]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "x1.0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Panel/Margin/VBox/HBox/Advancement2" unique_id=1829177095]
+layout_mode = 2
+flat = true
+
+[node name="Advancement3" type="PanelContainer" parent="Panel/Margin/VBox/HBox" unique_id=926433458]
+custom_minimum_size = Vector2(320, 420)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/HBox/Advancement3" unique_id=1661263136]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement3/Margin" unique_id=1507709561]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=1369125611]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "Title"
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=1996983976]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_vpl4h")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=553080312]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Description"
+autowrap_mode = 3
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=1099898927]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/HBox" unique_id=1360672356]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Target"
+vertical_alignment = 1
+
+[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/HBox" unique_id=382109331]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Stat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/HBox" unique_id=2065951190]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "x1.0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Panel/Margin/VBox/HBox/Advancement3" unique_id=497167302]
+layout_mode = 2
+flat = true
+
+[connection signal="pressed" from="Panel/Margin/VBox/HBox/Advancement1/Button" to="." method="_on_advancement_chosen_pressed" binds= [1]]
+[connection signal="pressed" from="Panel/Margin/VBox/HBox/Advancement2/Button" to="." method="_on_advancement_chosen_pressed" binds= [2]]
+[connection signal="pressed" from="Panel/Margin/VBox/HBox/Advancement3/Button" to="." method="_on_advancement_chosen_pressed" binds= [3]]

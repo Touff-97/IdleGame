@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AdvancementDef" format=3 uid="uid://biest032225eo"]
+
+[ext_resource type="Script" uid="uid://6enyqxwgyubp" path="res://core/resources/definitions/advancement_def.gd" id="1_6v22f"]
+
+[resource]
+script = ExtResource("1_6v22f")
+id = &"work_songs"
+description = "Workers are allowed some banter to improve efficiency"
+bonus_per_level = 0.15
+max_level = 5
+metadata/_custom_type_script = "uid://6enyqxwgyubp"

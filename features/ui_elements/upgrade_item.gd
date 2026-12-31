@@ -11,12 +11,8 @@ class_name UpgradeItem
 @onready var locked_overlay: ColorRect = $LockedOverlay
 @onready var disable_overlay: ColorRect = $DisableOverlay
 
-@onready var upgrade_timer: Timer = $UpgradeTimer
 @onready var upgrade_time_label: Label = $UpgradeOverlay/UpgradeTime
 @onready var upgrade_to_level: Label = $UpgradeOverlay/Header/Margin/UpgradeToLevel
-
-@onready var tick_timer: Timer = $TickTimer
-@onready var production_timer: Timer = $ProductionTimer
 
 @export var building : BuildingDef
 
@@ -37,8 +33,8 @@ func _process(_delta: float) -> void:
 	if not building:
 		return
 	
-	if int(quantity_label.text) < GameManager.state.get_level(building.id):
-		quantity_label.text = "%d" % GameManager.state.get_level(building.id)
+	if int(quantity_label.text) < GameManager.state.get_building_level(building.id):
+		quantity_label.text = "%d" % GameManager.state.get_building_level(building.id)
 	
 	match GameManager.simulation.get_status(building.id):
 		0: # Available
@@ -95,7 +91,7 @@ func _on_pressed() -> void:
 
 func _on_upgrade_button_pressed() -> void:
 	GameManager.simulation.buy(building.id)
-	upgrade_to_level.text = "%d" % (GameManager.state.get_level(building.id) + 1)
+	upgrade_to_level.text = "%d" % (GameManager.state.get_building_level(building.id) + 1)
 
 
 ################################ HELPERS ################################

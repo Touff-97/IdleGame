@@ -6,7 +6,7 @@ enum STATES {
 	TEST_SCREEN,
 	GAME_SCREEN,
 	TECH_TREE_SCREEN,
-	#PAUSE_SCREEN,
+	CHOOSE_ADVANCEMENTS_SCREEN,
 	#INVENTORY,
 	#COOKING,
 	#END_SCREEN,
@@ -18,6 +18,7 @@ var states : Dictionary = {
 	STATES.TITLE_SCREEN: preload("uid://dciwvogbgx65t"),
 	STATES.TEST_SCREEN: preload("uid://ca5v5bdaw1wux"),
 	STATES.GAME_SCREEN: preload("uid://dv8e843qwoq40"),
+	STATES.CHOOSE_ADVANCEMENTS_SCREEN: preload("uid://bcs26ig1rurq0")
 	#STATES.PAUSE_SCREEN: preload("uid://dax76xacs0ft6"),
 	#STATES.INVENTORY: preload("uid://bxac2f67ux171"),
 	#STATES.COOKING: preload("uid://c0s6efcw0tc3u"),

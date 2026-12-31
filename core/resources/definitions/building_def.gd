@@ -1,4 +1,4 @@
-extends Resource
+extends Def
 class_name BuildingDef
 
 @export var id : StringName

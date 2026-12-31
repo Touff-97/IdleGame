@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdvancementDef" format=3 uid="uid://cyj2ou3i7v62j"]
+
+[ext_resource type="Script" uid="uid://6enyqxwgyubp" path="res://core/resources/definitions/advancement_def.gd" id="1_3v7ts"]
+
+[resource]
+script = ExtResource("1_3v7ts")
+id = &"night_shift"
+description = "Workers are not allowed home for extended periods of time!"
+stat = "build_time"
+bonus_per_level = -0.1
+max_level = 5
+metadata/_custom_type_script = "uid://6enyqxwgyubp"

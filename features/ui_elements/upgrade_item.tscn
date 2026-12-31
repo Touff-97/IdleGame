@@ -41,6 +41,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_right = 8
 
@@ -80,6 +81,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_right = 8
 
@@ -109,6 +111,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_right = 8
 
@@ -156,14 +159,5 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.5882353, 0.5882353, 0.5882353)
 
-[node name="UpgradeTimer" type="Timer" parent="." unique_id=5834562]
-
-[node name="TickTimer" type="Timer" parent="." unique_id=1492029227]
-
-[node name="ProductionTimer" type="Timer" parent="." unique_id=813733935]
-
 [connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="pressed" from="UpgradeButton" to="." method="_on_upgrade_button_pressed"]
-[connection signal="timeout" from="UpgradeTimer" to="." method="_on_upgrade_timer_timeout"]
-[connection signal="timeout" from="TickTimer" to="." method="_on_tick_timer_timeout"]
-[connection signal="timeout" from="ProductionTimer" to="." method="_on_production_timer_timeout"]

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdvancementDef" format=3 uid="uid://2snwyqv36rfi"]
+
+[ext_resource type="Script" uid="uid://6enyqxwgyubp" path="res://core/resources/definitions/advancement_def.gd" id="1_1c377"]
+
+[resource]
+script = ExtResource("1_1c377")
+id = &"scaffolding"
+description = "Better footing for the workers"
+stat = "build_time"
+bonus_per_level = -0.2
+max_level = 5
+metadata/_custom_type_script = "uid://6enyqxwgyubp"

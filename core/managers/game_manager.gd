@@ -20,7 +20,9 @@ func start_game(major: StringName, minor: StringName, style: StringName) -> void
 	catalog.buildings = [
 		preload("uid://bsjdhfhlbxx1n"),
 		preload("uid://tmk6bv3q03nx"),
-		preload("uid://cvlac81dcieqo")
+		preload("uid://cvlac81dcieqo"),
+		preload("uid://c77dk65np06q6"),
+		preload("uid://bdbywg4kmiiuj")
 	]
 	
 	state.major_theme = major
@@ -41,3 +43,15 @@ func start_game(major: StringName, minor: StringName, style: StringName) -> void
 		simulation.add_building(building)
 	
 	catalog = new_catalog
+	
+	var advancements := [
+		preload("uid://dsxkxdukwllss"),
+		preload("uid://cyj2ou3i7v62j"),
+		preload("uid://2snwyqv36rfi"),
+		preload("uid://d1fm7ku4gbhhf"),
+		preload("uid://c26x36f2foj2m"),
+		preload("uid://biest032225eo")
+	]
+	
+	for adv in advancements:
+		simulation.add_advancement(adv)
