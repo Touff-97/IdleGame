@@ -1,8 +1,10 @@
 extends State
 
+const ADVANCEMENT_TOKEN = preload("uid://j74jgobvvblb")
 const UPGRADE_ITEM = preload("uid://cp51srbp85lmv")
 
 @onready var gui: CanvasLayer = $GUI
+@onready var advancements: HBoxContainer = $GUI/Margin/VBox/Top/Advancements
 @onready var h_flow: HFlowContainer = $GUI/Margin/VBox/Upgrades/HFlow
 
 
@@ -24,9 +26,20 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	gui.visible = is_active
+	if not is_active:
+		return
 	
-	if is_active and GameManager.simulation.has_pending_choice():
+	if GameManager.simulation.has_pending_choice():
 		push_state.emit(StateStackMachine.STATES.CHOOSE_ADVANCEMENTS_SCREEN)
+	
+	if GameManager.state.get_advancements().size() > advancements.get_child_count():
+		for child in advancements.get_children():
+			child.queue_free()
+		
+		for advancement_id in GameManager.state.get_advancements():
+			var new_advancement := ADVANCEMENT_TOKEN.instantiate()
+			new_advancement.advancement = advancement_id
+			advancements.add_child(new_advancement)
 
 
 func _on_category_pressed(category: StringName) -> void:

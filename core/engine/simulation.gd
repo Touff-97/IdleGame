@@ -15,20 +15,15 @@ func has_definition(id: StringName) -> bool:
 
 func add_building(def: BuildingDef) -> void:
 	definitions[def.id] = def
-	game_state.levels[def.id] = 0
-
-
-func get_building_level(id: StringName) -> int:
-	return game_state.building_levels[id]
+	game_state.building_levels[def.id] = 0
 
 
 func add_advancement(def: AdvancementDef) -> void:
 	definitions[def.id] = def
-	#game_state.levels[def.id] = 0
 
 
-func get_advancement_level(id: StringName) -> int:
-	return game_state.advancement_levels[id]
+func add_synergy(def: SynergyDef) -> void:
+	definitions[def.id] = def
 #endregion
 
 
@@ -39,7 +34,7 @@ func get_cost(id: StringName) -> Dictionary[StringName, float]:
 	for cost in definitions[id].base_cost:
 		var base_cost : float = definitions[id].base_cost[cost]
 		var growth : float = definitions[id].growth
-		var level := get_building_level(id)
+		var level := game_state.get_building_level(id)
 		
 		final_cost[cost] = base_cost * pow(growth, level)
 	
@@ -49,10 +44,24 @@ func get_cost(id: StringName) -> Dictionary[StringName, float]:
 func get_upgrade_time(id: StringName) -> float:
 	var base_time : float = definitions[id].upgrade_time
 	var growth : float = definitions[id].growth
-	var level := get_building_level(id)
+	var level := game_state.get_building_level(id)
 	
 	var modifier : float = get_modifier("build_time", id)
-	return (base_time * pow(growth, level)) * modifier
+	return (base_time * pow(growth, level)) / modifier
+
+
+func get_production_rate(id: StringName, resource: StringName) -> float:
+	var efficiency : float = get_efficiency()
+	var production : float = definitions[id].production[resource]
+	var level := game_state.get_building_level(id)
+	
+	var output := production * level
+	
+	if definitions[id].power_demand > 0.0:
+		output *= efficiency
+	
+	var modifier : float = get_modifier("production", id)
+	return output * modifier
 
 
 func get_power_supply() -> float:
@@ -62,7 +71,7 @@ func get_power_supply() -> float:
 			continue
 		
 		var building := definitions[def]
-		total_supply += (building.power_supply * get_building_level(building.id))
+		total_supply += (building.power_supply * game_state.get_building_level(building.id))
 	
 	return total_supply
 
@@ -74,7 +83,7 @@ func get_power_demand() -> float:
 			continue
 		
 		var building := definitions[def]
-		total_demand += (building.power_demand * get_building_level(building.id))
+		total_demand += (building.power_demand * game_state.get_building_level(building.id))
 	
 	return total_demand
 
@@ -90,7 +99,7 @@ func can_afford(id: StringName) -> bool:
 	for cost in definitions[id].base_cost:
 		var base_cost : float = definitions[id].base_cost[cost]
 		var growth : float = definitions[id].growth
-		var level := get_building_level(id)
+		var level := game_state.get_building_level(id)
 		
 		var final_cost := base_cost * pow(growth, level)
 		
@@ -108,7 +117,7 @@ func buy(id: StringName) -> bool:
 	for cost in definitions[id].base_cost:
 		var base_cost : float = definitions[id].base_cost[cost]
 		var growth : float = definitions[id].growth
-		var level := get_building_level(id)
+		var level := game_state.get_building_level(id)
 		
 		var final_cost := base_cost * pow(growth, level)
 		
@@ -122,10 +131,17 @@ func buy(id: StringName) -> bool:
 #region AdvancementDef
 func get_modifier(stat: String, id: StringName) -> float:
 	var total_modifier : float = 1.0
-	for advancement_id in game_state.chosen:
+	for advancement_id in game_state.get_advancements():
 		var advancement : AdvancementDef = definitions[advancement_id]
 		if advancement.stat == stat and ((not advancement.target.is_empty() and advancement.target == id) or advancement.target.is_empty()):
-			total_modifier *= (1.0 + advancement.bonus_per_level) * get_advancement_level(advancement_id)
+			total_modifier *= 1.0 + (advancement.bonus_per_level * game_state.get_advancement_level(advancement_id))
+	
+	for synergy_id in definitions:
+		var synergy = definitions[synergy_id]
+		if not synergy is SynergyDef or not meets(synergy, game_state.advancement_levels):
+			continue
+		
+		total_modifier *= 1.0 + definitions[synergy_id].bonus
 	
 	return total_modifier
 
@@ -133,11 +149,14 @@ func get_modifier(stat: String, id: StringName) -> float:
 func has_pending_choice() -> bool:
 	var total_building_levels : int = 0
 	
-	for building_id in game_state.levels:
+	for building_id in definitions:
 		if has_definition(building_id) and definitions[building_id] is BuildingDef:
-			total_building_levels += game_state.levels[building_id]
+			total_building_levels += game_state.get_building_level(building_id)
 	
-	if game_state.milestones.slice(game_state.picks_made).has(total_building_levels):
+	if game_state.picks_made >= game_state.milestones.size():
+		return false
+	
+	if game_state.milestones[game_state.picks_made] == total_building_levels:
 		return true
 	
 	return false
@@ -152,6 +171,9 @@ func get_offer() -> Array[StringName]:
 		for advancement_id in definitions:
 			var advancement = definitions[advancement_id]
 			if advancement is AdvancementDef:
+				if advancement_id in game_state.get_advancements() and not game_state.get_advancement_level(advancement_id) < advancement.max_level:
+					continue
+				
 				advancements.append(advancement_id)
 	else:
 		advancements = game_state.get_advancements()
@@ -171,10 +193,39 @@ func choose(id: StringName) -> void:
 #endregion
 
 
+#region SynergyDef
+func meets(synergy: SynergyDef, levels: Dictionary[StringName, int]) -> bool:
+	#print(synergy.id)
+	for req_id in synergy.requirements:
+		#prints(req_id, synergy.requirements[req_id], ">", levels.get(req_id, 0), "=", synergy.requirements[req_id] > levels.get(req_id, 0))
+		if synergy.requirements[req_id] > levels.get(req_id, 0):
+			return false
+	
+	return true
+
+
+func get_completed_by(id: StringName) -> Array[StringName]:
+	var valid_synergies : Array[StringName] = []
+	var advancement_levels := game_state.advancement_levels.duplicate_deep()
+	
+	if not game_state.advancement_levels.has(id):
+		return []
+	
+	advancement_levels[id] += 1
+	
+	for synergy_id in definitions:
+		var synergy = definitions[synergy_id]
+		if not synergy is SynergyDef or not meets(synergy, game_state.advancement_levels):
+			continue
+		
+		valid_synergies.append(synergy_id)
+	
+	return valid_synergies
+#endregion
+
+
 #region UpgradeTile
 func tick(seconds: float) -> void:
-	var efficiency : float = get_efficiency()
-	
 	for def in definitions:
 		if not definitions[def] is BuildingDef:
 			continue
@@ -183,19 +234,13 @@ func tick(seconds: float) -> void:
 			game_state.tick_job(def, seconds)
 			continue
 		
+		if game_state.has_rock_cooldown(def):
+			game_state.tick_rock_cooldown(def, seconds)
+		
 		var building := definitions[def]
 		
 		for prod in definitions[building.id].production:
-			var production : float = definitions[building.id].production[prod]
-			var level := get_building_level(building.id)
-			
-			var output := production * level
-			
-			if building.power_demand > 0.0:
-				output *= efficiency
-			
-			var modifier : float = get_modifier("production", building.id)
-			game_state.resources.add_resource(prod, output * seconds * modifier)
+			game_state.resources.add_resource(prod, get_production_rate(building.id, prod) * seconds)
 
 
 func has_requirements(id: StringName) -> bool:
@@ -260,4 +305,18 @@ func boost(id: StringName) -> void:
 	
 	var modifier : float = get_modifier("click_power", id)
 	game_state.tick_job(id, click_power * modifier)
+#endregion
+
+
+#region Interactions
+func hit_rock(id: StringName, building_id: StringName, resource: StringName) -> float:
+	if game_state.get_rock_cooldown(id) > 0.0:
+		return 0.0
+	
+	var reward : float = max(1.0, get_production_rate(building_id, resource) * 3.0)
+	
+	game_state.resources.add_resource(resource, reward)
+	game_state.process_hit(id)
+	
+	return reward
 #endregion

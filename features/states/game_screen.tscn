@@ -48,12 +48,12 @@ theme_override_constants/separation = 60
 
 [node name="Top" type="HBoxContainer" parent="GUI/Margin/VBox" unique_id=1546631]
 layout_mode = 2
+theme_override_constants/separation = 30
 
 [node name="ResourceMeters" type="HBoxContainer" parent="GUI/Margin/VBox/Top" unique_id=1189165579]
 layout_mode = 2
-size_flags_horizontal = 3
 size_flags_vertical = 0
-theme_override_constants/separation = 30
+theme_override_constants/separation = 15
 script = ExtResource("2_thrmg")
 
 [node name="PopulationMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1063584660 instance=ExtResource("3_kd85a")]
@@ -79,6 +79,11 @@ layout_mode = 2
 [node name="ObscurionMeter" parent="GUI/Margin/VBox/Top/ResourceMeters" unique_id=1217457700 instance=ExtResource("3_kd85a")]
 self_modulate = Color(1, 0, 1, 1)
 layout_mode = 2
+
+[node name="Advancements" type="HBoxContainer" parent="GUI/Margin/VBox/Top" unique_id=2136856342]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
 
 [node name="Progression" type="HBoxContainer" parent="GUI/Margin/VBox/Top" unique_id=676429475]
 layout_mode = 2

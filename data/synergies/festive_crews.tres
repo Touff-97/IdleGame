@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SynergyDef" format=3 uid="uid://cau8y0nf64qil"]
+
+[ext_resource type="Script" uid="uid://cs7gewworpr7h" path="res://core/resources/definitions/synergy_def.gd" id="1_dnha1"]
+
+[resource]
+script = ExtResource("1_dnha1")
+id = &"festive_crews"
+description = "The workers have unionized and demanded holidays... But they work harder! Or else."
+requirements = Dictionary[StringName, int]({
+&"scaffolding": 1,
+&"work_songs": 1
+})
+stat = "build_time"
+bonus = 0.25
+metadata/_custom_type_script = "uid://cs7gewworpr7h"

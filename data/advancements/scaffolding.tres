@@ -7,6 +7,6 @@ script = ExtResource("1_1c377")
 id = &"scaffolding"
 description = "Better footing for the workers"
 stat = "build_time"
-bonus_per_level = -0.2
+bonus_per_level = 0.2
 max_level = 5
 metadata/_custom_type_script = "uid://6enyqxwgyubp"

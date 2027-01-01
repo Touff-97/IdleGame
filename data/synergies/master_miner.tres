@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SynergyDef" format=3 uid="uid://cd5daw1bbl35"]
+
+[ext_resource type="Script" uid="uid://cs7gewworpr7h" path="res://core/resources/definitions/synergy_def.gd" id="1_dqjsg"]
+
+[resource]
+script = ExtResource("1_dqjsg")
+id = &"master_miner"
+description = "Your workers achieve Mastery over the pick!"
+requirements = Dictionary[StringName, int]({
+&"sharper_picks": 1,
+&"strong_arms": 1
+})
+target = &"ore_mine"
+bonus = 0.5
+metadata/_custom_type_script = "uid://cs7gewworpr7h"

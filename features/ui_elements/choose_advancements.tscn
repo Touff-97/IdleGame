@@ -88,18 +88,26 @@ theme_override_font_sizes/font_size = 18
 text = "Description"
 autowrap_mode = 3
 
-[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1375115731]
+[node name="LevelChange" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=2067175283]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0 → 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1464687670]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/HBox" unique_id=1141229575]
+[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/VBox" unique_id=1141229575]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "Target"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/HBox" unique_id=1113910480]
+[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/VBox" unique_id=1113910480]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
@@ -107,13 +115,17 @@ text = "Stat"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/HBox" unique_id=441943682]
+[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox/VBox" unique_id=441943682]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "x1.0"
-horizontal_alignment = 2
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Unlocks" type="Label" parent="Panel/Margin/VBox/HBox/Advancement1/Margin/VBox" unique_id=1626841211]
+layout_mode = 2
+text = "Unlocks:"
 
 [node name="Button" type="Button" parent="Panel/Margin/VBox/HBox/Advancement1" unique_id=1898268844]
 layout_mode = 2
@@ -157,18 +169,26 @@ theme_override_font_sizes/font_size = 18
 text = "Description"
 autowrap_mode = 3
 
-[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=1425816606]
+[node name="LevelChange" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=969204294]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0 → 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=551286503]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/HBox" unique_id=1458171685]
+[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/VBox" unique_id=1458171685]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "Target"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/HBox" unique_id=1958476676]
+[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/VBox" unique_id=1958476676]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
@@ -176,13 +196,17 @@ text = "Stat"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/HBox" unique_id=2130331846]
+[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox/VBox" unique_id=2130331846]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "x1.0"
-horizontal_alignment = 2
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Unlocks" type="Label" parent="Panel/Margin/VBox/HBox/Advancement2/Margin/VBox" unique_id=1293961451]
+layout_mode = 2
+text = "Unlocks:"
 
 [node name="Button" type="Button" parent="Panel/Margin/VBox/HBox/Advancement2" unique_id=1829177095]
 layout_mode = 2
@@ -226,18 +250,26 @@ theme_override_font_sizes/font_size = 18
 text = "Description"
 autowrap_mode = 3
 
-[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=1099898927]
+[node name="LevelChange" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=669705357]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0 → 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=625349353]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/HBox" unique_id=1360672356]
+[node name="Target" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/VBox" unique_id=1360672356]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "Target"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/HBox" unique_id=382109331]
+[node name="Stat" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/VBox" unique_id=382109331]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
@@ -245,13 +277,17 @@ text = "Stat"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/HBox" unique_id=2065951190]
+[node name="Multiplier" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox/VBox" unique_id=2065951190]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "x1.0"
-horizontal_alignment = 2
+horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Unlocks" type="Label" parent="Panel/Margin/VBox/HBox/Advancement3/Margin/VBox" unique_id=92704747]
+layout_mode = 2
+text = "Unlocks:"
 
 [node name="Button" type="Button" parent="Panel/Margin/VBox/HBox/Advancement3" unique_id=497167302]
 layout_mode = 2

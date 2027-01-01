@@ -191,6 +191,10 @@ text = "Answer 3"
 custom_minimum_size = Vector2(120, 50)
 layout_mode = 2
 size_flags_horizontal = 4
+disabled = true
 text = "Continue"
 
+[connection signal="toggled" from="Questionaire/Margin/VBox/Answer1/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="toggled" from="Questionaire/Margin/VBox/Answer2/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="toggled" from="Questionaire/Margin/VBox/Answer3/CheckBox" to="." method="_on_check_box_toggled"]
 [connection signal="pressed" from="Questionaire/Margin/VBox/ContinueButton" to="." method="_on_continue_button_pressed"]

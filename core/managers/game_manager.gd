@@ -55,3 +55,11 @@ func start_game(major: StringName, minor: StringName, style: StringName) -> void
 	
 	for adv in advancements:
 		simulation.add_advancement(adv)
+	
+	var synergies := [
+		preload("uid://cau8y0nf64qil"),
+		preload("uid://cd5daw1bbl35")
+	]
+	
+	for syn in synergies:
+		simulation.add_synergy(syn)
