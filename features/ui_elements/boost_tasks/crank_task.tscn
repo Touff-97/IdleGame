@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cbylspp60qgv0"]
+
+[ext_resource type="PackedScene" uid="uid://8yr6cbrkci7v" path="res://features/ui_elements/boost_task.tscn" id="1_jsjoq"]
+[ext_resource type="Script" uid="uid://br0s7a3gedtmy" path="res://features/ui_elements/boost_tasks/crank_task.gd" id="2_xgf28"]
+
+[node name="CrankTask" unique_id=192980969 instance=ExtResource("1_jsjoq")]
+script = ExtResource("2_xgf28")

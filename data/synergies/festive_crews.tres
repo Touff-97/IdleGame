@@ -7,8 +7,8 @@ script = ExtResource("1_dnha1")
 id = &"festive_crews"
 description = "The workers have unionized and demanded holidays... But they work harder! Or else."
 requirements = Dictionary[StringName, int]({
-&"scaffolding": 1,
-&"work_songs": 1
+&"scaffolding": 2,
+&"work_songs": 3
 })
 stat = "build_time"
 bonus = 0.25

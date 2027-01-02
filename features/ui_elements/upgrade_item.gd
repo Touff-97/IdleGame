@@ -14,7 +14,14 @@ class_name UpgradeItem
 @onready var upgrade_time_label: Label = $UpgradeOverlay/UpgradeTime
 @onready var upgrade_to_level: Label = $UpgradeOverlay/Header/Margin/UpgradeToLevel
 
+@onready var task_slot: Control = $TaskSlot
+
 @export var building : BuildingDef
+var tasks : Array = [
+	preload("uid://bkvjofygwi2s1"),
+	preload("uid://cbylspp60qgv0"),
+	preload("uid://d4enlmiw5y8hw")
+]
 
 signal inspected
 
@@ -35,6 +42,16 @@ func _process(_delta: float) -> void:
 	
 	if int(quantity_label.text) < GameManager.state.get_building_level(building.id):
 		quantity_label.text = "%d" % GameManager.state.get_building_level(building.id)
+	
+	if GameManager.simulation.is_boost_ready(building.id):
+		if task_slot.get_child_count() <= 0:
+			var new_task : BoostTask = tasks[GameManager.simulation.get_task_index(building.id)].instantiate()
+			task_slot.add_child(new_task)
+			
+			new_task.completed.connect(_on_task_completed)
+	else:
+		if task_slot.get_child_count() > 0:
+			clear_task()
 	
 	match GameManager.simulation.get_status(building.id):
 		0: # Available
@@ -82,7 +99,6 @@ func _process(_delta: float) -> void:
 			upgrade_button.visible = false
 			item_name.visible = true
 			quantity.visible = true
-		
 
 
 func _on_pressed() -> void:
@@ -92,6 +108,19 @@ func _on_pressed() -> void:
 func _on_upgrade_button_pressed() -> void:
 	GameManager.simulation.buy(building.id)
 	upgrade_to_level.text = "%d" % (GameManager.state.get_building_level(building.id) + 1)
+
+
+func _on_task_completed() -> void:
+	GameManager.simulation.complete_boost(building.id)
+	
+	# Play effect
+	var tween := create_tween()
+	tween.tween_property(self, "offset_transform_scale", Vector2(1.15, 1.15), 0.2).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "offset_transform_scale", Vector2(0.9, 0.9), 0.05).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "offset_transform_scale", Vector2(1.0, 1.0), 0.05).set_trans(Tween.TRANS_CUBIC)
+	await tween.finished
+	
+	clear_task()
 
 
 ################################ HELPERS ################################
@@ -109,3 +138,8 @@ func locked(is_locked: bool) -> void:
 func upgrading(is_upgrading: bool) -> void:
 	upgrade_overlay.visible = is_upgrading
 	disable_overlay.modulate = Color(1, 1, 1, int(not is_upgrading))
+
+
+func clear_task() -> void:
+	for child in task_slot.get_children():
+		child.queue_free()

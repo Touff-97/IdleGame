@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bkvjofygwi2s1"]
+
+[ext_resource type="PackedScene" uid="uid://8yr6cbrkci7v" path="res://features/ui_elements/boost_task.tscn" id="1_lkqvq"]
+[ext_resource type="Script" uid="uid://xaibk57d061g" path="res://features/ui_elements/boost_tasks/tap_task.gd" id="1_n123h"]
+
+[node name="TapTask" unique_id=192980969 instance=ExtResource("1_lkqvq")]
+script = ExtResource("1_n123h")

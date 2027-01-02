@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d4enlmiw5y8hw"]
+
+[ext_resource type="PackedScene" uid="uid://8yr6cbrkci7v" path="res://features/ui_elements/boost_task.tscn" id="1_jfff7"]
+[ext_resource type="Script" uid="uid://dfqrvhlc5vs2y" path="res://features/ui_elements/boost_tasks/polish_task.gd" id="2_bvxu1"]
+
+[node name="PolishTask" unique_id=192980969 instance=ExtResource("1_jfff7")]
+script = ExtResource("2_bvxu1")

@@ -24,8 +24,8 @@ func _ready() -> void:
 		level_change.text = "%s → %s" % [ level, next_level ]
 		target.text = choice.target.capitalize()
 		stat.text = choice.stat.capitalize()
-		multiplier.text = "x%0.1f" % GameManager.simulation.get_modifier(choice.stat, choice_id)
-		unlocks.text = "Unlocks: " % GameManager.simulation.get_completed_by(choice_id) if not GameManager.simulation.get_completed_by(choice_id).is_empty() else ""
+		multiplier.text = "x%0.1f" % GameManager.simulation.get_modifier(choice.stat, choice.target)
+		unlocks.text = "Unlocks: %s" % GameManager.simulation.get_completed_by(choice_id) if not GameManager.simulation.get_completed_by(choice_id).is_empty() else ""
 		print(GameManager.simulation.get_completed_by(choice_id))
 
 

@@ -7,8 +7,8 @@ script = ExtResource("1_dqjsg")
 id = &"master_miner"
 description = "Your workers achieve Mastery over the pick!"
 requirements = Dictionary[StringName, int]({
-&"sharper_picks": 1,
-&"strong_arms": 1
+&"sharper_picks": 3,
+&"strong_arms": 2
 })
 target = &"ore_mine"
 bonus = 0.5

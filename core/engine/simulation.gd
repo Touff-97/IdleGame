@@ -141,7 +141,8 @@ func get_modifier(stat: String, id: StringName) -> float:
 		if not synergy is SynergyDef or not meets(synergy, game_state.advancement_levels):
 			continue
 		
-		total_modifier *= 1.0 + definitions[synergy_id].bonus
+		if synergy.stat == stat and ((not synergy.target.is_empty() and synergy.target == id) or synergy.target.is_empty()):
+			total_modifier *= 1.0 + definitions[synergy_id].bonus
 	
 	return total_modifier
 
@@ -153,10 +154,9 @@ func has_pending_choice() -> bool:
 		if has_definition(building_id) and definitions[building_id] is BuildingDef:
 			total_building_levels += game_state.get_building_level(building_id)
 	
-	if game_state.picks_made >= game_state.milestones.size():
-		return false
-	
-	if game_state.milestones[game_state.picks_made] == total_building_levels:
+	print(game_state.get_advancement_milestone())
+	if total_building_levels >= game_state.get_advancement_milestone():
+		game_state.picks_made += 1
 		return true
 	
 	return false
@@ -195,9 +195,7 @@ func choose(id: StringName) -> void:
 
 #region SynergyDef
 func meets(synergy: SynergyDef, levels: Dictionary[StringName, int]) -> bool:
-	#print(synergy.id)
 	for req_id in synergy.requirements:
-		#prints(req_id, synergy.requirements[req_id], ">", levels.get(req_id, 0), "=", synergy.requirements[req_id] > levels.get(req_id, 0))
 		if synergy.requirements[req_id] > levels.get(req_id, 0):
 			return false
 	
@@ -208,14 +206,14 @@ func get_completed_by(id: StringName) -> Array[StringName]:
 	var valid_synergies : Array[StringName] = []
 	var advancement_levels := game_state.advancement_levels.duplicate_deep()
 	
-	if not game_state.advancement_levels.has(id):
-		return []
+	if not advancement_levels.has(id):
+		advancement_levels[id] = 0
 	
 	advancement_levels[id] += 1
 	
 	for synergy_id in definitions:
 		var synergy = definitions[synergy_id]
-		if not synergy is SynergyDef or not meets(synergy, game_state.advancement_levels):
+		if not synergy is SynergyDef or not meets(synergy, advancement_levels):
 			continue
 		
 		valid_synergies.append(synergy_id)
@@ -230,12 +228,18 @@ func tick(seconds: float) -> void:
 		if not definitions[def] is BuildingDef:
 			continue
 		
+		if game_state.has_rock_cooldown(def): # Production Interaction Cooldown
+			game_state.tick_rock_cooldown(def, seconds)
+		
+		if game_state.has_build_boost_cooldown(def): # Build Interaction Cooldown
+			game_state.tick_build_boost_cooldown(def, seconds)
+			
+			if game_state.get_build_boost_cooldown(def) <= 0.0:
+				game_state.remove_build_boost_cooldown(def)
+		
 		if game_state.has_job(def):
 			game_state.tick_job(def, seconds)
 			continue
-		
-		if game_state.has_rock_cooldown(def):
-			game_state.tick_rock_cooldown(def, seconds)
 		
 		var building := definitions[def]
 		
@@ -297,18 +301,35 @@ func get_status(id: StringName) -> int:
 		return 5
 	
 	return 0 # Available
-
-
-func boost(id: StringName) -> void:
-	if not game_state.has_job(id):
-		return
-	
-	var modifier : float = get_modifier("click_power", id)
-	game_state.tick_job(id, click_power * modifier)
 #endregion
 
 
-#region Interactions
+#region Build Interactions
+func get_task_index(id: StringName) -> int:
+	return game_state.get_build_boost_counts(id) % 3
+
+
+func is_boost_ready(id: StringName) -> bool:
+	if game_state.has_job(id) and not game_state.has_build_boost_cooldown(id):
+		return true
+	
+	return false
+
+
+func complete_boost(id: StringName) -> void:
+	if not is_boost_ready(id):
+		return
+	
+	var boost_value : float = game_state.get_job(id) * 0.2 # 20% of the remaining total
+	var modifier : float = get_modifier("click_power", id)
+	game_state.tick_job(id, boost_value * min(click_power * modifier, 1.5)) # Cap the modified click power to +50%
+	
+	game_state.set_build_boost_cooldown(id, 8.0)
+	game_state.add_build_boost_count(id)
+#endregion
+
+
+#region Production Interactions
 func hit_rock(id: StringName, building_id: StringName, resource: StringName) -> float:
 	if game_state.get_rock_cooldown(id) > 0.0:
 		return 0.0
